@@ -1,206 +1,236 @@
-# Smartphone Addiction Risk Prediction Using SVM, CAFO-HL and ACAT
+# Smartphone Addiction Risk Prediction Using Machine Learning and Deep Learning
 
-## 1. Project Overview
+## Project Overview
 
-This research project investigates machine-learning and hybrid classification approaches for predicting smartphone-addiction risk levels among teenagers using smartphone usage and behavioural data.
+This project explores the classification of smartphone-use risk categories using machine learning and deep learning techniques. It compares four classification approaches to investigate how effectively different models classify records into four categories: **Absence, Mild, Moderate, and Severe**.
 
-Three classification approaches are evaluated:
+The study evaluates conventional machine learning, transformer-based learning, an adaptive class-aware transformer approach, and a stacking ensemble.
 
-1. Support Vector Machine (SVM)
-2. CAFO-HL
-3. ACAT
+The project is intended for research and educational purposes. Its predictions represent dataset-derived categories and should not be interpreted as clinical diagnoses of smartphone addiction or nomophobia.
 
-The objective is to compare their classification performance, particularly their ability to identify different addiction-risk categories.
+## Objectives
 
-**Note:** The target categories represent dataset-derived risk labels and should not be interpreted as clinically validated diagnoses.
-
-## 2. Research Objectives
-
-- Develop classification models for smartphone-addiction risk prediction.
-- Implement and evaluate SVM, CAFO-HL and ACAT.
-- Apply consistent preprocessing and validation procedures.
+- Classify smartphone-use risk into four categories.
+- Compare machine learning and deep learning classification models.
 - Address class imbalance during model development.
-- Compare models using multiple evaluation metrics.
-- Examine class-wise classification performance.
+- Evaluate models using repeated stratified cross-validation.
+- Compare predictive performance using statistical tests.
+- Examine the strengths and limitations of different classification approaches.
 
-## 3. Dataset
+## Dataset
 
-**Dataset:** Teen Smartphone Usage and Addiction Impact
+**Dataset:** Teen Smartphone Usage and Addiction Impact Dataset  
+**Source:** [Kaggle – Sumedh Patil](https://www.kaggle.com/datasets/sumedh1507/teen-phone-addiction)
 
-**Source:** Kaggle  
-https://www.kaggle.com/datasets/sumedh1507/teen-phone-addiction
+The dataset was obtained from Kaggle and contains information related to smartphone usage and behavioural characteristics.
 
-**Creator:** sumedh1507
+The downloaded version used in this project contains:
 
-**Licence:** CC0 – Public Domain (as displayed on the Kaggle dataset page).
+- **Records:** 3,000
+- **Original columns:** 25
+- **Input features after preprocessing:** 15
+- **Target variable:** `Addiction_Level`
+- **Classification categories:** 4
 
-The dataset contains information relating to:
-- Smartphone usage patterns
-- Addiction levels
-- Academic performance
-- Time distribution across activities
-- Behavioural and related indicators
+The original numerical `Addiction_Level` variable was converted into four classification categories. The original target score was excluded from the input features to avoid direct target leakage.
 
-Place the downloaded dataset in the `dataset/` directory.
+### Target Categories
 
-Expected filename:
+| Category | Description |
+|---|---|
+| Absence | Lowest score range |
+| Mild | Mild risk category |
+| Moderate | Moderate risk category |
+| Severe | Highest score range |
 
-`teen_phone_addiction_dataset.csv`
+The class distribution in the downloaded dataset was:
 
-## 4. Methodology
+| Category | Number of records |
+|---|---:|
+| Absence | 42 |
+| Mild | 193 |
+| Moderate | 517 |
+| Severe | 2,248 |
+| **Total** | **3,000** |
 
-The research workflow consists of:
+The dataset is a secondary data source. The dataset creator's description reports survey-based data collection; however, the original collection procedure and consent documentation have not been independently verified.
 
-1. Dataset loading
-2. Data inspection and preprocessing
-3. Feature preparation
-4. Class imbalance handling
-5. Model training
-6. Repeated stratified cross-validation
-7. Performance evaluation
-8. Comparative analysis
+## Data Preprocessing
 
-### 4.1 Data Preprocessing
+The following preprocessing activities were performed:
 
-The implementation uses preprocessing procedures including:
+1. Dataset loading and inspection.
+2. Removal of identifier and irrelevant columns.
+3. Target-category generation using `Addiction_Level`.
+4. Exclusion of the original numerical target from the predictor set.
+5. Handling of missing values.
+6. Encoding of categorical variables.
+7. Feature scaling where required by the model.
+8. Class-imbalance handling during model training.
+9. Preparation of the final dataset containing 15 input features.
 
-- Feature scaling using StandardScaler.
-- Handling numerical and categorical features.
-- Exclusion of identifier and non-predictive columns.
-- Class imbalance handling using SVM-SMOTE, where specified in the model pipeline.
+Preprocessing was incorporated into the model evaluation workflow to reduce the risk of information leakage between training and testing data.
 
-Preprocessing and resampling should be performed within the training folds to avoid data leakage.
+## Models Implemented
 
-### 4.2 Classification Models
+Four classification models were evaluated:
 
-**SVM – Support Vector Machine**
+### 1. Support Vector Machine (SVM)
 
-A supervised classification approach used to identify decision boundaries between addiction-risk categories.
+A conventional machine learning classifier used as a baseline model for comparing the performance of more advanced approaches.
 
-**CAFO-HL**
+### 2. TabTransformer
 
-A hybrid classification approach evaluated as part of the comparative research.
+A transformer-based deep learning model designed to learn contextual representations of categorical features.
 
-**ACAT**
+### 3. ACAT – Adaptive Class-Aware TabTransformer
 
-An additional classification approach evaluated against SVM and CAFO-HL using the same validation framework.
+An adaptive class-aware transformer-based approach designed to improve classification performance across imbalanced risk categories.
 
-Refer to the implementation notebook for the exact architecture, training procedures and hyperparameters of each model.
+### 4. CAFO-HL – Stacking Ensemble
 
-## 5. Experimental Validation
+A stacking-based ensemble approach that combines model predictions to generate the final classification output.
 
-The models are evaluated using:
+## Experimental Setup
 
-- Stratified 5-fold cross-validation
-- 5 repetitions
-- 25 evaluation folds in total
+- **Cross-validation:** Stratified 5-fold cross-validation repeated 5 times.
+- **Total evaluation folds:** 25.
+- **Evaluation approach:** Repeated out-of-fold predictions.
+- **Evaluation metrics:** Accuracy, Macro-F1 Score, and Balanced Accuracy.
+- **Statistical analysis:** Corrected paired statistical tests with Holm adjustment for multiple comparisons.
 
-All three models use the same validation framework for a fair comparison.
+The repeated evaluation produces 15,000 out-of-fold prediction rows per model. These are repeated predictions across evaluation runs, not 15,000 independent participants.
 
-## 6. Evaluation Metrics
+## Performance Comparison
 
-The following metrics are used:
+The following table presents the mean and standard deviation obtained across the 25 evaluation folds.
+
+| Model | Accuracy (%) | Macro-F1 (%) | Balanced Accuracy (%) |
+|---|---:|---:|---:|
+| SVM | 89.38 ± 1.40 | 76.27 ± 3.81 | 77.16 ± 3.94 |
+| TabTransformer | **94.89 ± 1.11** | **86.52 ± 3.30** | 87.39 ± 3.57 |
+| ACAT | 94.23 ± 1.23 | 84.69 ± 4.17 | **87.64 ± 4.84** |
+| CAFO-HL | 92.70 ± 1.11 | 79.72 ± 3.46 | 85.63 ± 3.26 |
+
+### Key Observations
+
+- TabTransformer achieved the highest mean accuracy and Macro-F1 score.
+- ACAT achieved the highest mean balanced accuracy.
+- CAFO-HL demonstrated competitive accuracy and balanced accuracy.
+- The results show that model performance differs across evaluation metrics.
+- Statistical comparisons were conducted to examine whether observed performance differences were significant.
+
+## Statistical Analysis
+
+Corrected paired statistical tests were used to compare model performance across the repeated cross-validation folds.
+
+Holm adjustment was applied to account for multiple comparisons.
+
+The statistical analysis considered:
 
 - Accuracy
-- Macro Precision
-- Macro Recall
-- Macro F1-score
+- Macro-F1 Score
 - Balanced Accuracy
-- Class-wise Precision, Recall and F1-score
 
-Macro F1-score is particularly important because the dataset contains imbalanced class distributions.
+The results indicate that the performance differences between models depend on the evaluation metric. Not every observed numerical improvement was statistically significant.
 
-## 7. Repository Structure
+## Repository Structure
 
 ```text
 smartphone-addiction-risk-prediction/
 │
-├── README.md
-├── .gitignore
-├── requirements.txt
-│
-├── smartphone_addiction_risk_prediction.ipynb
-│
 ├── dataset/
-│   ├── README.md
 │   └── teen_phone_addiction_dataset.csv
 │
-└── results/
-    ├── README.md
-    ├── ACAT_25fold_results_corrected.csv
-    ├── CAFO_HL_Classwise_Performance.csv
-    └── SVM_Corrected_25Fold_Results.csv
+├── results/
+│   ├── ACAT_25fold_predictions_corrected (2).csv
+│   ├── ACAT_25fold_results_corrected.csv
+│   ├── CAFO_HL_Classwise_Performance.csv
+│   ├── CAFO_HL_proposed_25fold_predictions.csv
+│   ├── FINAL_VERIFIED_STATISTICAL_TESTS.csv
+│   ├── Final_Classwise_Comparison.csv
+│   ├── Final_Four_Model_Performance.csv
+│   ├── Final_Four_Model_Statistical_Tests.csv
+│   ├── Final_Per_Class_Performance.csv
+│   ├── Final_Statistical_Significance_Tests.csv
+│   ├── Foldwise_Performance.csv
+│   ├── Overall_Performance_Summary.csv
+│   ├── SVM_Corrected_25Fold_Results.csv
+│   ├── SVM_Corrected_25Fold_Results (3).csv
+│   ├── TabTransformer_Corrected_25Fold_Predictions.csv
+│   └── TabTransformer_Corrected_25Fold_Results.csv
+│
+├── smartphone_addiction_risk_prediction (5).ipynb
+├── requirements.txt
+└── README.md
 ```
 
-## 8. Installation and Execution
+## Technologies Used
 
-Clone the repository:
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- PyTorch
+- Matplotlib
+- Seaborn
+- Jupyter Notebook / Google Colab
+
+## Installation and Execution
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/valarmathi4/smartphone-addiction-risk-prediction.git
 ```
 
-Navigate to the project directory:
+### 2. Navigate to the Project Directory
 
 ```bash
 cd smartphone-addiction-risk-prediction
 ```
 
-Install dependencies:
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Open the notebook using Jupyter:
+### 4. Open the Notebook
 
-```bash
-jupyter notebook
-```
+Open the notebook using Jupyter Notebook or Google Colab:
 
-Alternatively, open the notebook in Google Colab.
+`smartphone_addiction_risk_prediction (5).ipynb`
 
-Ensure the dataset is placed in the expected location before running the notebook.
+### 5. Execute the Notebook
 
-## 9. Experimental Results
+Run the notebook cells in the required order. Ensure that the dataset and any required model-result files are available at the paths referenced in the notebook.
 
-The repository includes selected experimental result files for SVM, CAFO-HL and ACAT.
+**Reproducibility note:** Some notebook sections may depend on previously generated result files or Google Drive paths. The repository's saved CSV results provide supporting evaluation outputs; a completely fresh run may require updating those file paths and ensuring all required inputs are available.
 
-The results are intended to support comparison of classification performance across the evaluated models.
+## Limitations
 
-Refer to the `results/` directory for the available CSV files.
+- The study uses a secondary dataset obtained from Kaggle.
+- The original data-collection procedure and consent documentation have not been independently verified.
+- The target categories are derived from numerical score ranges and are not independently validated clinical categories.
+- The dataset has a substantial class imbalance.
+- External-dataset validation has not been established.
+- Model performance on this dataset does not establish clinical diagnostic accuracy or generalisation to all adolescent populations.
 
-## 10. Reproducibility
+## Conclusion
 
-For reproducibility:
+This project presents a comparative evaluation of four classification approaches for smartphone-use risk categories. TabTransformer achieved the highest mean accuracy and Macro-F1 score, while ACAT achieved the highest mean balanced accuracy.
 
-- Use the same dataset version.
-- Follow the preprocessing steps documented in the notebook.
-- Maintain the same cross-validation strategy.
-- Use the same model configurations.
-- Refer to the notebook for implementation details and evaluation procedures.
+The findings provide a basis for further research into classification methods for smartphone-use behavioural data. Additional validation using independently collected and appropriately documented datasets is necessary before considering practical health-related applications.
 
-## 11. Limitations
+## Author
 
-The target addiction-risk categories are derived from the dataset's `Addiction_Level` variable. The original scoring methodology is not fully documented.
+**Valarmathi S**
 
-Therefore, the classification output should be understood as prediction of dataset-defined categories rather than clinical diagnosis.
+GitHub: [@valarmathi4](https://github.com/valarmathi4)
 
-## 12. Author
+Repository: [Smartphone Addiction Risk Prediction](https://github.com/valarmathi4/smartphone-addiction-risk-prediction)
 
-**Research Project:** Smartphone Addiction Risk Prediction
+---
 
-**Researcher:** Valarmathi S.
-
-**GitHub Repository:**  
-https://github.com/valarmathi4/smartphone-addiction-risk-prediction
-
-## 13. Dataset Citation
-
-Sumedh1507. *Teen Smartphone Usage and Addiction Impact Dataset*. Kaggle.
-
-https://www.kaggle.com/datasets/sumedh1507/teen-phone-addiction
-
-## 14. Acknowledgement
-
-The author acknowledges the dataset contributor for making the dataset available through Kaggle and the open-source Python community for the tools used in this research.
+*This project was developed for academic and research purposes.*

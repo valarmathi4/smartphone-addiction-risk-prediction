@@ -1,0 +1,19 @@
+Comparison,Metric,Mean_Difference_pp,t_statistic,Raw_p_value,Holm_p_value,Significant
+SVM vs TabTransformer,Accuracy,-5.513333,-7.042726,0.0,5e-06,Yes
+SVM vs TabTransformer,Macro_F1,-10.251731,-3.546413,0.001642,0.022992,Yes
+SVM vs TabTransformer,Balanced_Accuracy,-10.22989,-3.225883,0.003607,0.043286,Yes
+SVM vs ACAT,Accuracy,-4.846667,-4.939962,4.8e-05,0.000774,Yes
+SVM vs ACAT,Macro_F1,-8.425742,-2.716441,0.012044,0.125961,No
+SVM vs ACAT,Balanced_Accuracy,-10.479689,-3.394577,0.002389,0.03106,Yes
+SVM vs CAFO-HL,Accuracy,-3.32,-4.999479,4.2e-05,0.000708,Yes
+SVM vs CAFO-HL,Macro_F1,-3.455197,-1.735965,0.095393,0.572359,No
+SVM vs CAFO-HL,Balanced_Accuracy,-8.47058,-4.322788,0.000232,0.003487,Yes
+TabTransformer vs ACAT,Accuracy,0.666667,0.836577,0.411083,1.0,No
+TabTransformer vs ACAT,Macro_F1,1.825989,0.795182,0.434302,1.0,No
+TabTransformer vs ACAT,Balanced_Accuracy,-0.249799,-0.089897,0.929115,1.0,No
+TabTransformer vs CAFO-HL,Accuracy,2.193333,2.738365,0.011451,0.125961,No
+TabTransformer vs CAFO-HL,Macro_F1,6.796534,2.569612,0.016819,0.151367,No
+TabTransformer vs CAFO-HL,Balanced_Accuracy,1.759311,0.635051,0.531403,1.0,No
+ACAT vs CAFO-HL,Accuracy,1.526667,1.867356,0.074113,0.518789,No
+ACAT vs CAFO-HL,Macro_F1,4.970545,1.939452,0.064288,0.514306,No
+ACAT vs CAFO-HL,Balanced_Accuracy,2.00911,0.739942,0.466512,1.0,No
